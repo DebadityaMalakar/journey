@@ -1,5 +1,9 @@
 <resources>
+    <style name="JourneyLaunch" parent="JourneyTheme">
+        <item name="android:windowBackground">@drawable/splash_window</item>
+    </style>
     <style name="JourneyTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/splash_background</item>
         <item name="android:fontFamily">@font/inter_regular</item>
         <item name="android:datePickerDialogTheme">@style/JourneyDate</item>
         <item name="android:timePickerDialogTheme">@style/JourneyTime</item>
@@ -9,4 +13,8 @@
         <item name="android:colorAccent">#0064D6</item>
     </style>
     <style name="JourneyTime" parent="JourneyDate"/>
+    <style name="JourneyDarkPicker" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:colorAccent">#64B5FF</item>
+    </style>
 </resources>

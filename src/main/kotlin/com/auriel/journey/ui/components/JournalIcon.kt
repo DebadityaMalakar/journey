@@ -21,3 +21,14 @@ fun BackButton(onBack: () -> Unit) {
         Text("Back")
     }
 }
+
+@Composable
+fun EntryActions(entry: com.auriel.journey.model.Entry, enabled: Boolean, onEdit: () -> Unit, onDelete: () -> Unit) {
+    Row {
+        IconButton(onClick = onEdit, enabled = enabled,
+            colors = IconButtonDefaults.iconButtonColors(contentColor = MaterialTheme.colorScheme.primary)) {
+            Icon(painterResource(R.drawable.ic_pencil), "Edit entry at ${entry.time.label()}")
+        }
+        DeleteEntryButton(entry, enabled, onDelete)
+    }
+}

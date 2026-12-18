@@ -41,4 +41,3 @@ The Apple Design skill informed the hierarchy and accessibility choices. Native 
 - accessibility.md › Vision — “Support larger text sizes.”
 - layout.md › Visual hierarchy — “Align elements to make them easier to scan”
 - alerts.md › Best practices — “Use alerts sparingly.” Only deletion uses a confirmation alert.
-- dark-mode.md › Best practices — “Avoid offering an app-specific appearance setting.”

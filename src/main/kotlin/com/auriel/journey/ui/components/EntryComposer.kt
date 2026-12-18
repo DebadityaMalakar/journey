@@ -31,6 +31,7 @@ fun EntryComposer(
     enabled: Boolean = true
 ) {
     val context = LocalContext.current
+    val pickerStyle = com.auriel.journey.ui.journalPickerStyle()
     val colors = MaterialTheme.colorScheme
     Surface(modifier = modifier.fillMaxWidth(), color = colors.surface, shape = MaterialTheme.shapes.extraLarge) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -51,7 +52,7 @@ fun EntryComposer(
                 TextButton(enabled = enabled, modifier = Modifier.heightIn(min = 48.dp).semantics {
                     contentDescription = "Change entry time"
                 }, onClick = {
-                    TimePickerDialog(context, { _, h, m -> onTimeChange(LocalTime.of(h, m)) },
+                    TimePickerDialog(context, pickerStyle, { _, h, m -> onTimeChange(LocalTime.of(h, m)) },
                         time.hour, time.minute, DateFormat.is24HourFormat(context)).show()
                 }) { JournalIcon(com.auriel.journey.R.drawable.ic_clock)
                     Text(time.label())

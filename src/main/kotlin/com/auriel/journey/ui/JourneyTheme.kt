@@ -54,3 +54,10 @@ internal val JournalType = Typography().run {
 fun JourneyTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = if (dark) Night else Day, typography = JournalType, content = content)
 }
+
+@Composable
+internal fun journalPickerStyle() = if (MaterialTheme.colorScheme == Night) {
+    R.style.JourneyDarkPicker
+} else {
+    R.style.JourneyDate
+}

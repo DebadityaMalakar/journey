@@ -14,10 +14,22 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.time.LocalTime
 
 @Composable
-fun JournalScreen(model: JournalViewModel) {
+fun JournalScreen(model: JournalViewModel, appearance: Appearance, onChange: (Appearance) -> Unit) {
+    var settings by rememberSaveable { mutableStateOf(false) }
+    if (settings) {
+        BackHandler { settings = false }
+        SettingsScreen(appearance, onChange) { settings = false }
+        return
+    }
     var history by rememberSaveable { mutableStateOf(false) }
     val selected = model.selected
-    var editing by remember(selected) { mutableStateOf(false) }
+    val editing = model.editing
+    if (editing != null) {
+        EditEntryScreen(editing, onSave = model::edit, onDelete = { model.delete(editing) },
+            onBack = { model.editing = null }, enabled = !model.writing)
+        WriteError(model)
+        return
+    }
     BackHandler(history || selected != null) {
         if (selected != null) model.selected = null else history = false
     }
@@ -29,18 +41,15 @@ fun JournalScreen(model: JournalViewModel) {
         return
     }
     if (selected != null) {
-        EntryScreen(selected, { model.selected = null }, { editing = true })
-    } else JournalHome(model) { history = true }
+        EntryScreen(selected, { model.selected = null }, { model.editing = selected },
+            onDelete = { model.delete(selected) }, enabled = !model.writing)
+    } else JournalHome(model, { history = true }, { settings = true })
 
-    if (editing && selected != null) {
-        EntryEditor(selected, onSave = model::edit, onDelete = { model.delete(selected) },
-            onDismiss = { if (!model.writing) editing = false }, enabled = !model.writing)
-    }
     WriteError(model)
 }
 
 @Composable
-private fun JournalHome(model: JournalViewModel, openHistory: () -> Unit) {
+private fun JournalHome(model: JournalViewModel, openHistory: () -> Unit, openSettings: () -> Unit) {
     val day = model.day
     JournalSheet(day, model::select, timeline = {
         var retry by remember { mutableIntStateOf(0) }
@@ -52,19 +61,26 @@ private fun JournalHome(model: JournalViewModel, openHistory: () -> Unit) {
                 else -> if (result.failed) {
                     TextButton(onClick = { retry++ }) { Text("Couldn’t load entries. Retry") }
                 } else {
-                    EntryList(result.entries, { if (!model.writing) model.selected = it })
+                    EntryList(result.entries, { if (!model.writing) model.selected = it },
+                        onDelete = model::delete, enabled = !model.writing, onEdit = { model.editing = it })
                 }
             }
         }
     }) { padding ->
         JournalContainer {
             Column(Modifier.fillMaxWidth().padding(padding).verticalScroll(rememberScrollState())) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    TextButton(onClick = openHistory, enabled = !model.writing) {
-                        JournalIcon(com.auriel.journey.R.drawable.ic_notebook)
-                        Text("History")
+                Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Row(Modifier.weight(1f)) {
+                        TextButton(onClick = openHistory, enabled = !model.writing) {
+                            JournalIcon(com.auriel.journey.R.drawable.ic_notebook)
+                            Text("History")
+                        }
+                        if (day != LocalDate.now()) TextButton(onClick = { model.select(LocalDate.now()) }) { Text("Today") }
                     }
-                    if (day != LocalDate.now()) TextButton(onClick = { model.select(LocalDate.now()) }) { Text("Today") }
+                    IconButton(onClick = openSettings, enabled = !model.writing) {
+                        Icon(androidx.compose.ui.res.painterResource(com.auriel.journey.R.drawable.ic_sliders),
+                            contentDescription = "Settings", tint = MaterialTheme.colorScheme.primary)
+                    }
                 }
                 JournalHeader(day)
                 EntryComposer(model.draft, model.clock ?: LocalTime.now(),

@@ -1,0 +1,6 @@
+<resources>
+    <style name="JourneyLaunch" parent="JourneyTheme">
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_mark</item>
+    </style>
+</resources>

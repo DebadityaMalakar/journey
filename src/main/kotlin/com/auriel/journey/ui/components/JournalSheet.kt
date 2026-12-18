@@ -21,6 +21,7 @@ fun JournalSheet(
     content: @Composable (PaddingValues) -> Unit
 ) {
     val context = LocalContext.current
+    val pickerStyle = com.auriel.journey.ui.journalPickerStyle()
     BoxWithConstraints(Modifier.fillMaxSize().imePadding()) {
         val peek = (maxHeight * 0.32f).coerceAtMost(264.dp)
         BottomSheetScaffold(
@@ -29,7 +30,7 @@ fun JournalSheet(
             sheetPeekHeight = peek,
             sheetContent = {
                 TextButton(modifier = Modifier.padding(horizontal = 16.dp).heightIn(min = 48.dp).semantics { onClick(label = "Choose date", action = null) }, onClick = {
-                    DatePickerDialog(context, { _, year, month, date ->
+                    DatePickerDialog(context, pickerStyle, { _, year, month, date ->
                         onDayChange(LocalDate.of(year, month + 1, date))
                     }, day.year, day.monthValue - 1, day.dayOfMonth).apply {
                         datePicker.maxDate = System.currentTimeMillis()

@@ -1,6 +1,6 @@
 package com.auriel.journey.ui.components
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.LayoutDirection
@@ -16,11 +16,13 @@ import com.auriel.journey.model.Entry
 @Composable
 fun EntryCard(
     entry: Entry, onClick: () -> Unit, modifier: Modifier = Modifier,
-    first: Boolean = true, last: Boolean = true
+    first: Boolean = true, last: Boolean = true, enabled: Boolean, onEdit: () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
     val midpoint = with(LocalDensity.current) { MaterialTheme.typography.labelMedium.lineHeight.toDp() / 2 }
-    Column(modifier.fillMaxWidth().clickable(onClickLabel = "Open entry", onClick = onClick)
+    Column(modifier.fillMaxWidth().combinedClickable(
+        enabled = enabled, onClickLabel = "Open entry", onClick = onClick,
+        onLongClickLabel = "Edit entry", onLongClick = onEdit, hapticFeedbackEnabled = true)
         .drawBehind {
             val x = if (layoutDirection == LayoutDirection.Ltr) 8.dp.toPx() else size.width - 8.dp.toPx()
             val center = Offset(x, (12.dp + midpoint).toPx())
@@ -38,13 +40,18 @@ fun EntryCard(
 }
 
 @Composable
-fun EntryList(entries: List<Entry>, onSelect: (Entry) -> Unit, modifier: Modifier = Modifier) {
+fun EntryList(entries: List<Entry>, onSelect: (Entry) -> Unit, onDelete: (Entry) -> Unit,
+              enabled: Boolean, onEdit: (Entry) -> Unit, modifier: Modifier = Modifier) {
     LazyColumn(modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp)) {
         if (entries.isEmpty()) item {
             Text("No entries yet. Write a thought for this day.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         itemsIndexed(entries, key = { _, entry -> entry.id }) { index, entry ->
-            EntryCard(entry, { onSelect(entry) }, Modifier.animateItem(), index == 0, index == entries.lastIndex)
+            Row(Modifier.fillMaxWidth().animateItem()) {
+                EntryCard(entry, { onSelect(entry) }, Modifier.weight(1f), index == 0, index == entries.lastIndex,
+                    enabled = enabled, onEdit = { onEdit(entry) })
+                EntryActions(entry, enabled, { onEdit(entry) }, { onDelete(entry) })
+            }
         }
     }
 }

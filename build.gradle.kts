@@ -51,6 +51,8 @@ dependencies {
     ksp("androidx.room:room-compiler:2.8.5")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4")
+    testImplementation("androidx.compose.ui:ui-test-junit4:1.9.0")
+    debugImplementation("androidx.compose.ui:ui-test-manifest:1.9.0")
     testImplementation("org.robolectric:robolectric:4.16.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.4")
     implementation(platform("androidx.compose:compose-bom:2025.08.00"))

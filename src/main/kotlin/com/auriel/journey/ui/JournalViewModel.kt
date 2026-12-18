@@ -20,6 +20,7 @@ class JournalViewModel(app: Application) : AndroidViewModel(app) {
     var draft by mutableStateOf("")
     var clock by mutableStateOf<LocalTime?>(null)
     var selected by mutableStateOf<Entry?>(null)
+    var editing by mutableStateOf<Entry?>(null)
     var writing by mutableStateOf(false)
         private set
     var failed by mutableStateOf(false)
@@ -54,6 +55,7 @@ class JournalViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 action()
                 selected = null
+                editing = null
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
