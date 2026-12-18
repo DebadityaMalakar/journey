@@ -1,0 +1,12 @@
+<resources>
+    <style name="JourneyTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:datePickerDialogTheme">@style/JourneyDate</item>
+        <item name="android:timePickerDialogTheme">@style/JourneyTime</item>
+    </style>
+    <style name="JourneyDate" parent="android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:colorAccent">#0064D6</item>
+    </style>
+    <style name="JourneyTime" parent="JourneyDate"/>
+</resources>

@@ -1,24 +1,16 @@
-node_modules/
-.expo/
-dist/
-npm-debug.*
+/.ref/
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+
+keystore.properties
 *.jks
-*.p8
+*.keystore
 *.p12
-*.key
-*.mobileprovision
-*.orig.*
-web-build/
-# expo router
-expo-env.d.ts
 
-
-
-ios
-android
-
-# macOS
-.DS_Store
-
-# Temporary files created by Metro to check the health of the file watcher
-.metro-health-check*
+/keystore/
+*.apk
+*.aab

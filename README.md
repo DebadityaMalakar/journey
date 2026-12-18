@@ -1,72 +1,50 @@
 # Journey
-This is Journey, a coolest journal app! 🚀 Built with React Native, this app is here to make your journaling experience as smooth as butter. This is my journey of learning React Native.
 
-Here's why Journey is your new best friend:
-- **Timeline View:** Travel back in time and relive your epic moments with our chronological timeline. No DeLorean required.
-- **Native Experience:** Leverages native components and animations for a seamless and responsive user experience.
-- **Secure:** Keep your thoughts safe, No sign-in, no bs. Everything is stored locally.
-- **Offline Mode:** Journal anytime, anywhere, even without an internet connection.
+Journey is an offline Android journal by Auriel. Capture a thought, browse your day on a timeline, or open a past entry to read and edit it. No account or network connection is required.
 
-So, what are you waiting for? Start documenting your awesomeness today!
+Built with Kotlin, Jetpack Compose and Room for Android 8.0 and later. Light and dark themes follow the device setting. Bundled Inter fonts keep type consistent while respecting Android text scaling.
 
-## Screenshots
+[Original Journey](https://github.com/Rahuletto/journey) was created by **Rahul Marban (Rahuletto)**. His React Native app established the journal concept, writing flow and daily timeline that inspired this Kotlin and Jetpack Compose implementation.
 
-<img src="images/image-4.png" alt="Journey Screenshot 1" style="height: 400px;" />
-<img src="images/image-1.png" alt="Journey Screenshot 2" style="height: 400px;" />
-<img src="images/image-2.png" alt="Journey Screenshot 3" style="height: 600px;" />
+![Journey launcher and controls in light and dark mode](design/icons.png)
 
-> [!TIP]
-> Made using React Native, Expo and Nativewind
+## Screens
 
-## Setup
+- **Journal** — Write a thought, optionally set its time and tap Save entry. Drag up the timeline to see the selected day, newest first. Tap the calendar to change days.
+- **History** — Browse saved days grouped by month. Select a day to open its timeline or choose Today to return to the current day.
+- **Entry** — Tap a timeline entry to read or select its full text. Edit its text or time, or confirm deletion.
 
-To set up the project locally, follow these steps:
+## Local storage
 
-1. **Clone the repository:**
+Room stores saved entries in the app-private journal.db file. Each entry keeps its calendar date and local clock time across time zone changes. Text is encrypted with AES-GCM using an Android Keystore key. IDs, dates and times remain readable in the database.
+
+Drafts are temporary. Clearing app data or uninstalling removes local entries. There is no cloud sync, recovery service or automatic import from Expo. The database starts empty.
+
+## Build and test
+
+Use JDK 17 or 21 and Android SDK 36. Set ANDROID_HOME or specify sdk.dir in local.properties. The app runs on Android 8.0 or later under com.auriel.journey.
+
 ```sh
-git clone https://github.com/rahuletto/journey.git
-cd journey
+./gradlew assembleDebug testDebugUnitTest
+./gradlew installDebug
 ```
 
-2. **Install dependencies:**
-```
-bun install
-```
+The debug APK is written to `build/outputs/apk/debug/Journey-debug.apk`. The file-backed Robolectric test uses a temporary AES key in place of Android Keystore.
 
-3. **Run the server:**
-```sh
-bun run start
-```
+## Release builds
 
-- _Android_
-> You need Android SDK to be installed on your machine
-```sh
-bun run android
-```
+Run `./gradlew assembleRelease` for the R8-optimized APK with resource shrinking. Keep the matching mapping file from `build/outputs/mapping/release/` for crash reports.
 
-- _iOS_
-> You need to have iOS environment in your XCode in your Mac system.
-```sh
-bun run ios
-```
+Gradle reads the ignored `keystore.properties` file at the project root. It expects storeFile, storePassword, keyAlias and keyPassword. The keystore path is relative to the properties file. Set `-PjourneySigningFile=/path/to/keystore.properties` for an external signing configuration. Without a signing file the release APK is unsigned. Back up the signing key and credentials securely for future updates.
 
-## Contribution
-We welcome contributions! To contribute, follow these steps:
+## Project layout
 
-1. Fork the repository.
-2. Create a new branch:
-```sh
-git checkout -b feat/name
-```
-3. Make changes and commit
-```sh
-git commit -m "Commit message"
-```
-4. Push to your branch
-```sh
-git push origin feat/name
-```
-5. Create a pull requests
+Under `src/main/kotlin/com/auriel/journey/`, the model package defines entry editing rules, data contains Room and encryption, and ui contains the screens, ViewModel, theme and [reusable components](COMPONENTS.md). Keep versioned Room schemas in `schemas/` with their migrations.
 
-## License
-This project is licensed under the MIT License - see the LICENSE file for details.
+The [icon set](ICONS.md) includes an adaptive launcher and six controls. Download the [1024 px PNG](design/Journey-1024.png) or [16 square PNG sizes](design/Journey-icons.zip). The ZIP includes 32, 48, 64, 72, 96, 98, 120, 128, 144, 152, 180, 192, 256, 384, 512 and 1024 px. Run `python3 tools/export_icons.py` with rsvg-convert installed to regenerate the Android vectors and exports from `icons/`.
+
+## Credits and license
+
+The new native Android implementation is licensed under [Apache 2.0](LICENSE). The original work is copyright © 2024 Rahul Marban under the [MIT license](LICENSE-original). The [original source](https://github.com/Rahuletto/journey) is available separately.
+
+Journey bundles Inter Regular, Inter SemiBold and Inter Display Bold by the Inter Project Authors under the [SIL Open Font License 1.1](src/main/assets/Inter-LICENSE.txt). Android supplies fallback glyphs for unsupported scripts and emoji.
